@@ -1,0 +1,38 @@
+##Rascunho para entendimento dos problemas
+-O objetivo do projeto é conseguir elaborar um sistema, em que determinado pedido(order) surge, com um ponto destino de entrega. Em cima disso, esse pedido aparece para usuários do sistema, que são capazes de realizar entregas, informando a distância mínima até o estabelecimento somada com a distância até o destino e permitindo que aceite ou não a entrega. O projeto trabalha diretamente com grafos para calcular caminho mínimo, levando em consideração apenas distância na versão inicial. Além disso, teremos um banco de dados para armazenar os dados dos pedidos, usuários e do grafo em si, bem como uma API e um front-end para complementar o projeto.
+Obs: Considerando inicialmente um grafo simples
+
+##Entidades:
+-Orders, users(customer, couries, merchants), nodes, edges.
+
+-customer é um cliente
+-Courier é um entregador
+-Merchant é um estabelecimento
+
+-Orders são os pedidos
+
+-Nodes são os vértices do grafo e edges são as arestas
+
+##Relacionamentos:
+-Users se especializa em customer, couriers e merchants.
+-Uma customer faz uma ou mais orders(1:M)
+-Uma merchant aceita uma ou mais orders(1:M)
+-Um courier entrega uma ou mais orders(1:M)
+-Nodes e edges fornecem o caminho mínimo para uma order
+-Vários edges surgem de um determinado node(N:1)
+-Várias edges terminam em um determinado node(N:1)
+-Um node pode servir de localização para vários customers(1:N)
+-Um node pode servir de localização para vários merchants(1:N)
+-Um node pode ser a localização atual de vários couriers(1:N)
+-Um node pode ser o destino de várias orders(1:N)
+
+##Atributos
+users      (id [PK])
+customers  (user_id [PK, FK], node_id [FK])
+couriers   (user_id [PK, FK], current_node_id [FK], status)
+merchants  (user_id [PK, FK], node_id [FK])
+
+nodes      (id [PK])
+edges      (node_from [PK, FK], node_to [PK, FK], distance)
+
+orders     (id [PK], customer_id [FK], merchant_id [FK], courier_id [FK, NULL], destination_node_id [FK], status, created_at)
